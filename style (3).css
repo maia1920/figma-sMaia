@@ -1,0 +1,465 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #132338;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.layout-site {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active-page {
+    display: block;
+}
+
+/* ==========================================================================
+   2. Cabeçalho (Header)
+   ========================================================================== */
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #2d2d2d;
+    padding: 20px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+   
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+}
+
+header nav {
+    justify-self: end;
+}
+
+header .logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+header nav a {
+    color: #132338;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+header nav a:hover {
+    color: #fff;
+}
+
+/* ==========================================================================
+   3. Banners e Elementos Comuns
+   ========================================================================== */
+.banner-principal, .banner {
+    background: #0a0a0a;
+    border: 1px solid #2d2d2d;
+    padding: 50px 40px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+
+
+.banner-info h1 {
+    font-size: 60px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.banner-info p {
+    color: #ccc;
+}
+
+.section-title {
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 40px 0 20px 0;
+    border-left: 4px solid #fff;
+    padding-left: 10px;
+}
+
+/* Barra de Abas de Filtro no Catálogo */
+.filtros-abas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.btn-aba {
+    background-color: #132338;
+    color: #fff;
+    border: 1px solid #2d2d2d;
+    padding: 10px 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.btn-aba.active-aba, .btn-aba:hover {
+    background-color: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.btn {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 12px 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn:hover {
+    background-color: #e6e6e6;
+}
+
+/* ==========================================================================
+   4. Grades e Tratamento Exclusivo de Imagens
+   ========================================================================== */
+.grid-categorias, .grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    border-radius: 15px;
+}
+
+.card-categoria, .card-produto {
+    background-color: #E1AD01;
+    border: 1px solid #2d2d2d;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 4px;
+    border-radius: 15px;
+   
+    display: grid;
+    grid-template-rows: auto auto auto;
+    gap: 15px;
+    align-items: center;
+}
+
+.card-categoria:hover, .card-produto:hover {
+    border-color: #666;
+}
+
+/* Box contenedor das imagens na Home e Catálogo */
+.categoria-foto-wrapper, .produto-foto-wrapper {
+    background-color: #212121;
+    width: 100%;
+    height: 260px; /* Altura ideal fixa para alinhar os produtos */
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    border-radius: 2px;
+}
+
+.categoria-img, .produto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta proporcionalmente sem amassar o item */
+}
+
+/* Tratamento para imagens com fundo transparente ficarem centralizadas */
+.produto-img[src$=".png"] {
+    object-fit: contain;
+    padding: 10px;
+}
+
+.card-categoria h3, .card-produto h3 {
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.preco-card {
+    font-weight: 700;
+    color: #00ff66;
+}
+
+/* ==========================================================================
+   5. Detalhes de Compra do Produto
+   ========================================================================== */
+.produto-detalhe {
+    background-color: #1a1a1a;
+    border: 1px solid #2d2d2d;
+    padding: 40px;
+    margin-top: 20px;
+    border-radius: 4px;
+   
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.imagem-foco-wrapper {
+    background-color: #212121;
+    border-radius: 4px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    height: 400px;
+}
+
+.detalhe-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.info-compra {
+    display: grid;
+    gap: 15px;
+}
+
+.info-compra h2 {
+    font-size: 28px;
+    text-transform: uppercase;
+}
+
+.categoria-tag {
+    color: #888;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.preco-grande {
+    font-size: 32px;
+    font-weight: 800;
+    color: #00ff66;
+}
+
+.descricao {
+    color: #ccc;
+    font-size: 15px;
+}
+
+.info-compra label {
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.info-compra select {
+    background-color: #262626;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 12px;
+    width: 100%;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   6. Carrinho de Compras
+   ========================================================================== */
+.carrinho-container {
+    background-color: #1a1a1a;
+    border: 1px solid #2d2d2d;
+    padding: 30px;
+    border-radius: 4px;
+    display: grid;
+    gap: 20px;
+}
+
+.item-carrinho {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-bottom: 1px solid #2d2d2d;
+    padding-bottom: 20px;
+}
+
+.item-info-esquerda {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 15px;
+    align-items: center;
+}
+
+.carrinho-foto-wrapper {
+    width: 70px;
+    height: 70px;
+    background-color: #262626;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.carrinho-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-info-esquerda h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.item-meta {
+    color: #888;
+    font-size: 13px;
+}
+
+.item-info-direita {
+    text-align: right;
+    display: grid;
+    gap: 5px;
+}
+
+.item-preco {
+    font-weight: 700;
+}
+
+.btn-remover {
+    color: #ff4d4d;
+    font-size: 12px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.btn-remover:hover {
+    text-decoration: underline;
+}
+
+.resumo-total {
+    justify-self: end;
+    display: grid;
+    justify-items: end;
+    gap: 15px;
+}
+
+.resumo-total p {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.resumo-total span {
+    font-size: 24px;
+    font-weight: 800;
+    color: #00ff66;
+}
+
+.btn-finalizar {
+    background-color: #00ff66;
+    color: #000;
+}
+
+.btn-finalizar:hover {
+    background-color: #00cc52;
+}
+
+/* ==========================================================================
+   7. Sobre e Rodapé (Footer)
+   ========================================================================== */
+.sobre-texto {
+    background-color: #1a1a1a;
+    border: 1px solid #2d2d2d;
+    padding: 40px;
+    border-radius: 4px;
+    display: grid;
+    gap: 15px;
+}
+
+.sobre-destaque {
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+footer {
+    background-color: #132338;
+    border-top: 1px solid #132338;
+    padding: 30px;
+    display: grid;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #888;
+}
+
+.sociais {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 20px;
+}
+
+.sociais span {
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #b3b3b3;
+    cursor: pointer;
+}
+
+.sociais span:hover {
+    color: #fff;
+}
+
+/* ==========================================================================
+   8. Responsividade (Telas Menores)
+   ========================================================================== */
+@media (max-width: 768px) {
+    header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 15px;
+    }
+   
+    header nav {
+        justify-self: center;
+    }
+
+    .produto-detalhe {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .resumo-total {
+        width: 100%;
+        justify-self: stretch;
+    }
+}
